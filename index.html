@@ -1,955 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Victor Mbah | Backend Developer</title>
-
-    <link rel="stylesheet" href="static/style.css">
-
-<style>
-/* ================= RESPONSIVE OVERRIDES ================= */
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-}
-
-body {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    overflow-x: hidden;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-header,
-main,
-footer {
-    width: 100%;
-    max-width: 100%;
-}
-
-nav {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
-}
-
-.hero,
-.journey,
-.skills,
-.projects,
-.contact {
-    width: min(1200px, calc(100% - 40px));
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    nav {
-        width: min(100% - 32px, 760px);
-    }
-
-    nav ul {
-        gap: 18px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 45px;
-        padding-top: 70px;
-    }
-
-    .hero-left {
-        width: 100%;
-    }
-
-    .hero-right {
-        display: flex;
-        justify-content: center;
-    }
-
-    .hero-image {
-        width: min(380px, 75vw);
-        margin: 0 auto;
-    }
-
-    .buttons {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .timeline-card,
-    .timeline-card.reverse,
-    .project-card,
-    .project-card.reverse {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .timeline-card.reverse .timeline-image,
-    .project-card.reverse .project-image {
-        order: 0;
-    }
-
-    .timeline-card.reverse .timeline-text,
-    .project-card.reverse .project-content {
-        order: 1;
-    }
-
-    .timeline-image,
-    .project-image {
-        width: 100%;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .contact-box {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    nav {
-        width: calc(100% - 28px);
-        min-height: 70px;
-        padding: 14px 0;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    nav .logo h2 {
-        font-size: 1.5rem;
-    }
-
-    nav ul {
-        width: 100%;
-        justify-content: center;
-        gap: 10px 16px;
-        flex-wrap: wrap;
-        padding: 0;
-        margin: 0;
-    }
-
-    nav ul li a {
-        font-size: 0.78rem;
-    }
-
-    .hero,
-    .journey,
-    .skills,
-    .projects,
-    .contact {
-        width: calc(100% - 28px);
-    }
-
-    .hero {
-        padding-top: 50px;
-        padding-bottom: 55px;
-        gap: 35px;
-    }
-
-    .small-text {
-        font-size: 0.85rem;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.7rem, 14vw, 4rem);
-        line-height: 1;
-        overflow-wrap: anywhere;
-    }
-
-    .hero h2 {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-
-    .hero-description {
-        font-size: 0.9rem;
-        line-height: 1.8;
-    }
-
-    .hero-image {
-        width: min(290px, 78vw);
-    }
-
-    .buttons {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-    }
-
-    .buttons a {
-        width: 100%;
-        text-align: center;
-    }
-
-    .section-heading {
-        text-align: center;
-    }
-
-    .section-heading h2 {
-        font-size: clamp(1.8rem, 8vw, 2.6rem);
-        line-height: 1.15;
-    }
-
-    .section-heading > p {
-        font-size: 0.9rem;
-        line-height: 1.7;
-    }
-
-    .timeline,
-    .skills-grid,
-    .projects {
-        width: 100%;
-    }
-
-    .timeline-card,
-    .project-card {
-        padding: 22px;
-        border-radius: 18px;
-    }
-
-    .timeline-text h3,
-    .project-content h2 {
-        font-size: 1.35rem;
-    }
-
-    .timeline-text p,
-    .project-content p {
-        font-size: 0.88rem;
-        line-height: 1.75;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .skill-card {
-        min-width: 0;
-        padding: 20px 12px;
-    }
-
-    .skill-card img {
-        width: 48px;
-        height: 48px;
-        object-fit: contain;
-    }
-
-    .skill-card h3 {
-        font-size: 0.9rem;
-        overflow-wrap: anywhere;
-    }
-
-    .tech-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .tech-stack span {
-        font-size: 0.75rem;
-    }
-
-    .project-buttons {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 10px;
-    }
-
-    .project-buttons a {
-        width: 100%;
-        text-align: center;
-    }
-
-    .view-all-container {
-        width: 100%;
-    }
-
-    .view-all-btn {
-        display: block;
-        width: 100%;
-        text-align: center;
-    }
-
-    .contact-box {
-        padding: 25px 20px;
-        border-radius: 20px;
-    }
-
-    .contact-links {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .contact-links a {
-        width: 100%;
-        text-align: center;
-    }
-
-    .contact-form {
-        width: 100%;
-    }
-
-    .contact-form input,
-    .contact-form textarea,
-    .contact-form button {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .contact-form textarea {
-        min-height: 140px;
-        resize: vertical;
-    }
-
-    .footer {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .footer-content {
-        width: 100%;
-    }
-
-    .social-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 20px;
-    }
-
-    .copyright {
-        font-size: 0.75rem;
-        text-align: center;
-    }
-}
-
-/* Very small phones */
-@media (max-width: 380px) {
-    nav ul {
-        gap: 8px 12px;
-    }
-
-    nav ul li a {
-        font-size: 0.72rem;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .skill-card {
-        padding: 16px 8px;
-    }
-
-    .timeline-card,
-    .project-card {
-        padding: 16px;
-    }
-}
-</style>
-
-
+    <meta name="description" content="Victor Mbah is a backend, API and mobile developer building complete products across web, mobile and server.">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- If you connect a custom domain, replace victor-mbah.vercel.app in the four URLs below. -->
+    <link rel="canonical" href="https://victor-mbah.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://victor-mbah.vercel.app/">
+    <meta property="og:title" content="Victor Mbah | Backend Developer">
+    <meta property="og:description" content="Backend, API and mobile developer building complete products across web, mobile and server.">
+    <meta property="og:image" content="https://victor-mbah.vercel.app/static/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://victor-mbah.vercel.app/static/og.jpg">
+
+    <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
 
-<header>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav>
-
-<div class="logo">
-
-<h2>Victor.</h2>
-
-</div>
-
-<ul>
-
-<li><a href="#journey">Journey</a></li>
-
-<li><a href="#skills">Skills</a></li>
-
-<li><a href="#projects">Projects</a></li>
-
-<li><a href="#contact">Contact</a></li>
-
-</ul>
-
-</nav>
-
+<header class="site-header">
+    <nav class="wrap" aria-label="Main">
+        <a class="logo" href="#top">Victor Mbah</a>
+        <ul>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#journey">Story</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a class="nav-contact" href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<main>
-
-<section class="hero">
-
-<div class="hero-left">
-
-<p class="small-text">
-
-Hello, I'm
-
-</p>
-
-<h1>
-
-Victor <span>Mbah</span>
-
-</h1>
-
-<h2>
-    Backend Developer • API Engineer • Mobile Developer
-</h2>
-
-
-<p class="hero-description">
-
-I build complete digital experiences across web, mobile, and backend systems.
-
-From responsive React applications and scalable APIs to cross-platform mobile apps, I enjoy turning ambitious ideas into products that are fast, intuitive, and built to last.
-
-Every project I take on is driven by one goal: creating technology that people genuinely enjoy using.
-
-</p>
-
-<div class="buttons">
-
-<a href="#projects" class="btn-primary">
-
-View My Work
-
-</a>
-
-<a href="#journey" class="btn-secondary">
-
-My Journey
-
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-right">
-
-<div class="hero-image">
-
-<img src="static/hero-headshot.jpg" alt="Victor Mbah">
-
-</div>
-
-</div>
-
-</section>
-
-<div class="scroll">
-
-</div>
-
-<section id="journey" class="journey">
-
-<div class="section-heading">
-
-<p>
-
-MY STORY
-
-</p>
-
-<h2>
-
-From Curiosity To Code.
-
-</h2>
-
-<p>
-
-Every developer has a beginning.
-
-Mine started with curiosity,
-grew through consistency,
-and continues through every project I build today.
-
-</p>
-
-</div>
-
-<div class="timeline">
-
-<div class="timeline-card">
-
-<div class="timeline-image">
-
-<img src="static/young.jpg">
-
-</div>
-
-<div class="timeline-text">
-
-<h3>
-
-The Beginning
-
-</h3>
-
-<p>
-
-Before I knew what software engineering was,
-I was fascinated by technology.
-
-I always wondered how websites worked,
-how applications were built,
-and how simple ideas could become products used by millions.
-
-That curiosity became the spark that started my journey.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="timeline-card reverse">
-
-<div class="timeline-image">
-
-<img src="static/university.jpg">
-
-</div>
-
-<div class="timeline-text">
-
-<h3>
-
-Learning Never Stops
-
-</h3>
-
-<p>
-
-Studying Mechanical Engineering strengthened my ability to think critically and solve problems.
-
-Outside the classroom, I dedicated countless hours to learning web development, building projects, fixing bugs, and continuously improving my skills.
-
-Every challenge made me a better developer.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="timeline-card">
-
-<div class="timeline-image">
-
-<img src="static/current.jpg">
-
-</div>
-
-<div class="timeline-text">
-
-<h3>
-
-Where I Am Today
-
-</h3>
-
-<p>
-
-Today I build responsive, modern web applications, and mobile apps using technologies, like React, JavaScript, Firebase, HTML, and CSS.
-
-I'm constantly learning, experimenting with new ideas, and pushing myself to create software that is both beautiful and functional.
-
-This is only the beginning.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= SKILLS ================= -->
-
-<section id="skills" class="skills">
-
-    <div class="section-heading">
-
-        <p>WHAT I WORK WITH</p>
-
-        <h2>Technologies & Tools</h2>
-
-        <p>
-            I enjoy building complete products from responsive web interfaces to
-            scalable backends and mobile applications.
-        </p>
-
-    </div>
-
-    <div class="skills-grid">
-
-    <div class="skill-card">
-        <img src="static/react-logo.png" alt="React">
-        <h3>React</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/javascript-logo.png" alt="JavaScript">
-        <h3>JavaScript</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/typescript-logo.png" alt="TypeScript">
-        <h3>TypeScript</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/firebase-logo.png" alt="Firebase">
-        <h3>Firebase</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/python-logo.png" alt="Python">
-        <h3>Python</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/django-logo.png" alt="Django">
-        <h3>Django</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/html-logo.png" alt="HTML5">
-        <h3>HTML5</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/css-logo.png" alt="CSS3">
-        <h3>CSS3</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/node-logo.png" alt="Node.js">
-        <h3>Node.js</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/git-logo.png" alt="Git">
-        <h3>Git</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/github-logo.png" alt="GitHub">
-        <h3>GitHub</h3>
-    </div>
-
-    <div class="skill-card">
-        <img src="static/sql-logo.png" alt="SQL">
-        <h3>SQL</h3>
-    </div>
-
-</div>
-
-</section>
-
-<!-- ================= PROJECTS ================= -->
-
-<section id="projects" class="projects">
-
-    <div class="section-heading">
-
-        <p>FEATURED WORK</p>
-
-        <h2>Projects I'm Proud Of</h2>
-
-        <p>
-            Every project represents a challenge, a lesson, and another step in my
-            journey as a software engineer.
-        </p>
-
-    </div>
-
-    <!-- NOVAUX -->
-
-    <div class="project-card">
-
-        <div class="project-image">
-
-            <img src="static/novaux-logo.png" alt="NOVAUX">
-
+<main id="main">
+
+    <section class="hero" id="top">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <h1>Victor<br>Mbah</h1>
+                <p class="role">Backend, API and mobile developer</p>
+                <p class="intro">
+                    I build complete products, from responsive React apps and scalable
+                    APIs to cross-platform mobile apps. I care about making them fast,
+                    intuitive and built to last.
+                </p>
+                <div class="actions">
+                    <a class="btn btn-solid" href="#projects">See my work</a>
+                    <a class="btn btn-line" href="#contact">Get in touch</a>
+                </div>
+            </div>
+        </div>
+        <img class="hero-portrait" src="static/portrait.webp" width="1121" height="1174"
+             alt="Black and white stippled illustration of a face with round white glasses" fetchpriority="high">
+    </section>
+
+    <section class="work wrap" id="projects">
+        <h2>Selected work</h2>
+
+        <article class="project project-lead">
+            <a class="project-media" href="https://novauxcollection.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="static/work-novaux.webp" width="1600" height="977" alt="" loading="lazy">
+            </a>
+            <div class="project-body">
+                <h3>NOVAUX Collection</h3>
+                <div>
+                    <p>
+                        A premium fashion store with a clean, elegant shopping experience,
+                        optimised for performance, accessibility and mobile users.
+                    </p>
+                    <p class="stack">React, Firebase, Vite, Vercel</p>
+                    <a class="text-link" href="https://novauxcollection.com/" target="_blank" rel="noopener">Visit novauxcollection.com</a>
+                </div>
+            </div>
+        </article>
+
+        <div class="project-pair">
+            <article class="project">
+                <div class="project-media">
+                    <img src="static/work-xaneapp.webp" width="1000" height="750" alt="XaneApp logo" loading="lazy">
+                </div>
+                <h3>XaneApp</h3>
+                <p>
+                    A mobile application I contributed to on both sides: the app itself,
+                    and the backend behind it, including authentication and APIs.
+                </p>
+                <p class="stack">React Native, Firebase, Node.js, Express</p>
+            </article>
+
+            <article class="project">
+                <div class="project-media">
+                    <img src="static/work-animart.webp" width="1000" height="750" alt="ANIMART logo with a shopping bag, straw hat and sword" loading="lazy">
+                </div>
+                <h3>ANIMART</h3>
+                <p>
+                    An anime-inspired store concept built with Django, designed to give
+                    fans a responsive and enjoyable way to shop.
+                </p>
+                <p class="stack">Django, Python, HTML, CSS</p>
+                <a class="text-link" href="https://github.com/victormbah/ANIMART" target="_blank" rel="noopener">View the code</a>
+            </article>
         </div>
 
-        <div class="project-content">
+        <p class="more-work">
+            <a class="text-link" href="https://github.com/victormbah?tab=repositories" target="_blank" rel="noopener">More projects on GitHub</a>
+        </p>
+    </section>
 
-            <span>01</span>
+    <section class="story" id="journey">
+        <div class="wrap">
+            <h2>From curiosity to code</h2>
+            <div class="story-grid">
+                <article>
+                    <img src="static/story-beginning.webp" width="800" height="1000" alt="Victor in a navy blazer, arms crossed and smiling" loading="lazy">
+                    <h3>The beginning</h3>
+                    <p>
+                        Before I knew what software engineering was, I wondered how
+                        websites worked and how simple ideas became products used by
+                        millions. That curiosity started everything.
+                    </p>
+                </article>
+                <article>
+                    <img src="static/story-learning.webp" width="720" height="900" alt="Victor wearing headphones and a blazer" loading="lazy">
+                    <h3>Learning never stops</h3>
+                    <p>
+                        Studying Mechanical Engineering sharpened how I think and solve
+                        problems. Outside class I spent countless hours building projects
+                        and fixing bugs.
+                    </p>
+                </article>
+                <article>
+                    <img src="static/story-today.webp" width="800" height="1000" alt="Victor in a white t-shirt, resting his cheek on his hand" loading="lazy">
+                    <h3>Where I am today</h3>
+                    <p>
+                        I build modern web and mobile apps, and I keep experimenting with
+                        new ideas to create software that is both beautiful and functional.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            <h2>NOVAUX Collection</h2>
+    <section class="skills wrap" id="skills">
+        <h2>What I work with</h2>
+        <dl>
+            <div><dt>Backend</dt><dd>Node.js, Express, Python, Django, SQL, Firebase</dd></div>
+            <div><dt>Web</dt><dd>React, TypeScript, JavaScript, HTML, CSS</dd></div>
+            <div><dt>Mobile</dt><dd>React Native</dd></div>
+            <div><dt>Tools</dt><dd>Git, GitHub, Vite, Vercel</dd></div>
+        </dl>
+    </section>
 
-            <p>
-
-                A premium fashion e-commerce platform designed to deliver a clean,
-                elegant, and responsive shopping experience.
-
-                Built with modern frontend technologies and optimized for
-                performance, accessibility, and mobile users.
-
-            </p>
-
-            <div class="tech-stack">
-
-                <span>React</span>
-                <span>Firebase</span>
-                <span>Vite</span>
-                <span>Vercel</span>
-
+    <section class="contact" id="contact">
+        <div class="wrap contact-grid">
+            <div>
+                <h2>Have an idea? Let’s build it.</h2>
+                <p>
+                    Whether you need a website, a mobile app or a backend, or just want
+                    to talk an idea through, I’d like to hear from you.
+                </p>
+                <a class="contact-email" href="mailto:mbahvictor00@gmail.com">mbahvictor00@gmail.com</a>
             </div>
 
-            <div class="project-buttons">
-
-                <a href="https://novauxcollection.com/" target="_blank">View Site</a>
-
-                <a href="https://github.com/victormbah/novaux-collection" target="_blank">GitHub</a>
-
-            </div>
-
+            <form class="contact-form" action="mailto:mbahvictor00@gmail.com" method="post" enctype="text/plain">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+                <label for="message">About your project</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                <button class="btn" type="submit">Write the email</button>
+                <p class="form-note" role="status">This opens your email app with the message ready to send.</p>
+            </form>
         </div>
+    </section>
 
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <p>© 2026 Victor Mbah</p>
+        <ul>
+            <li><a href="https://github.com/victormbah" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/victor-mbah-423650341" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://x.com/vicxhub" target="_blank" rel="noopener">X</a></li>
+        </ul>
     </div>
-
-
-
-    <!-- XANEAPP -->
-
-    <div class="project-card reverse">
-
-        <div class="project-image">
-
-            <img src="static/XANEAPP.jpg" alt="XaneApp">
-
-        </div>
-
-        <div class="project-content">
-
-            <span>02</span>
-
-            <h2>XaneApp</h2>
-
-            <p>
-
-                A mobile application built to deliver a modern digital experience.
-                I contributed across both the mobile frontend and backend,
-                implementing authentication, APIs, and scalable architecture.
-
-            </p>
-
-            <div class="tech-stack">
-
-                <span>React Native</span>
-                <span>Firebase</span>
-                <span>Node.js</span>
-                <span>Express</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- ANIMART -->
-
-    <div class="project-card">
-
-        <div class="project-image">
-
-            <img src="static/ANIMART-logo.png" alt="Animart">
-
-        </div>
-
-        <div class="project-content">
-
-            <span>03</span>
-
-            <h2>ANIMART</h2>
-
-            <p>
-
-                An anime-inspired e-commerce concept built with Django.
-                Designed to provide fans with a responsive and enjoyable
-                shopping experience.
-
-            </p>
-
-            <div class="tech-stack">
-
-                <span>Django</span>
-                <span>Python</span>
-                <span>HTML</span>
-                <span>CSS</span>
-
-            </div>
-
-        </div>
-
-    </div>
-    
-    <div class="view-all-container">
-    <a href="https://github.com/victormbah?tab=repositories" target="_blank" class="view-all-btn">
-      View All Projects
-    </a>
-  </div>
-
-</section>
-
-<!-- ================= CONTACT ================= -->
-
-<section id="contact" class="contact">
-
-    <div class="contact-box">
-
-        <div class="section-heading">
-
-            <p>LET'S WORK TOGETHER</p>
-
-            <h2>
-                Have an idea?
-                <br>
-                Let's build it.
-            </h2>
-
-            <p>
-                Whether you need a website, mobile application,
-                backend solution, or want to discuss an idea,
-                I'm always open to creating something meaningful.
-            </p>
-
-        </div>
-
-
-        <div class="contact-links">
-
-            <a href="mailto:mbahvictor00@gmail.com">
-                Email Me
-            </a>
-
-            <a href="https://github.com/victormbah" target="_blank">
-                GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/victor-mbah-423650341"  target="_blank">
-                LinkedIn
-            </a>
-
-        </div>
-
-
-        <form class="contact-form">
-
-            <input 
-            type="text" 
-            placeholder="Your Name"
-            >
-
-            <input 
-            type="email" 
-            placeholder="Your Email"
-            >
-
-            <textarea 
-            placeholder="Tell me about your project">
-            </textarea>
-
-
-            <button type="submit">
-                Send Message
-            </button>
-
-        </form>
-
-
-    </div>
-
-</section>
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <h2>
-            Victor Mbah
-        </h2>
-
-        <p>
-            Building digital experiences through code,
-            creativity, and continuous learning.
-        </p>
-
-
-        <div class="social-links">
-
-            <a href="https://github.com/victormbah" target="_blank">
-                GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/victor-mbah-423650341" target="_blank">
-                LinkedIn
-            </a>
-
-            <a href="https://x.com/vicxhub?s=21" target="_blank">
-                Twitter
-            </a>
-
-        </div>
-
-
-        <p class="copyright">
-
-            © 2026 Victor Mbah. All rights reserved.
-
-        </p>
-
-
-    </div>
-
 </footer>
+
+</body>
+</html>
