@@ -1,6 +1,6 @@
 # Victor Mbah: Portfolio
 
-My personal portfolio: selected work, my story, the tools I use and how to reach me.
+My portfolio as a backend developer working with Node.js, Express, TypeScript and PostgreSQL: experience, projects, skills, education and how to reach me.
 
 **Live site:** https://victor-mbah.vercel.app
 
@@ -22,7 +22,7 @@ You can also open `index.html` directly in a browser.
 
 ```
 index.html         Page content
-script.js          Header and contact form behaviour
+script.js          Scroll animations, header and contact form
 static/style.css   Styles
 static/            Images and favicon
 ```
