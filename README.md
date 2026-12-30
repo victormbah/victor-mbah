@@ -2,7 +2,7 @@
 
 My portfolio as a backend developer working with Node.js, Express, TypeScript and PostgreSQL: experience, projects, skills, education and how to reach me.
 
-**Live site:** https://victor-mbah.vercel.app
+**Live site:** https://victormbah.github.io
 
 ## Built with
 
